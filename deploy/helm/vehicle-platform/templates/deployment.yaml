@@ -1,0 +1,50 @@
+﻿{{- $services := list "gateway" "auth" "employee" "vehicle" "license" "maintenance" "accident" "violation" "fuel" "reporting" "notification" "ops" }}
+{{- range $svc := $services }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $svc }}-service
+  labels:
+    app: {{ $svc }}-service
+spec:
+  replicas: {{ $.Values.replicaCount[$svc] | default 1 }}
+  selector:
+    matchLabels:
+      app: {{ $svc }}-service
+  template:
+    metadata:
+      labels:
+        app: {{ $svc }}-service
+    spec:
+      containers:
+      - name: {{ $svc }}-service
+        image: {{ $.Values.image.repository | default "vehicle-platform" }}/{{ $svc }}-service:{{ $.Values.image.tag | default "latest" }}
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        env:
+        - name: NACOS_SERVER_ADDR
+          value: "nacos:8848"
+        - name: SPRING_PROFILES_ACTIVE
+          value: prod
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8080
+          initialDelaySeconds: 60
+          periodSeconds: 30
+{{- end }}

@@ -1,0 +1,7 @@
+﻿apiVersion: v2
+name: vehicle-platform
+description: Vehicle Management Platform — 12 microservices on K8s + Istio + Seata AT
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+dependencies: []

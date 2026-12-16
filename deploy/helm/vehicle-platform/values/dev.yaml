@@ -1,0 +1,17 @@
+﻿replicaCount:
+  gateway: 1
+  auth: 1
+  employee: 1
+  vehicle: 1
+  license: 1
+  maintenance: 1
+  accident: 1
+  violation: 1
+  fuel: 1
+  reporting: 1
+  notification: 1
+  ops: 1
+hpa:
+  enabled: false
+istio:
+  enabled: false

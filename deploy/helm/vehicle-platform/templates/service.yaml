@@ -1,0 +1,17 @@
+﻿{{- $services := list "gateway" "auth" "employee" "vehicle" "license" "maintenance" "accident" "violation" "fuel" "reporting" "notification" "ops" }}
+{{- range $svc := $services }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $svc }}-service
+  labels:
+    app: {{ $svc }}-service
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ $svc }}-service
+  ports:
+  - port: 8080
+    targetPort: 8080
+{{- end }}

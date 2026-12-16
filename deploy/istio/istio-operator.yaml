@@ -1,0 +1,19 @@
+﻿apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+metadata:
+  name: vehicle-istio
+spec:
+  profile: default
+  meshConfig:
+    enableAutoMtls: true
+    accessLogFile: /dev/stdout
+  components:
+    gateways:
+    - name: istio-ingressgateway
+      enabled: true
+      k8s:
+        service:
+          type: LoadBalancer
+          ports:
+          - port: 80
+          - port: 443

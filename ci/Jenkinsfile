@@ -1,0 +1,12 @@
+﻿pipeline {
+    agent any
+    environment { REGISTRY = 'docker.io/vehicle-platform' }
+    stages {
+        stage('Checkout') { steps { checkout scm } }
+        stage('Build') { steps { sh 'mvn clean package -B -ntp -DskipTests' } }
+        stage('Docker Push') {
+            steps { sh 'for svc in gateway auth employee vehicle license maintenance accident violation fuel reporting notification ops; do docker build -f apps/$svc/Dockerfile -t ${REGISTRY}/$svc-service:${BUILD_NUMBER} . && docker push ${REGISTRY}/$svc-service:${BUILD_NUMBER}; done' }
+        }
+        stage('Deploy Dev') { steps { sh 'kubectl apply -f deploy/k8s/base/' } }
+    }
+}
